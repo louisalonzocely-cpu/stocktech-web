@@ -4,18 +4,13 @@ export interface ThemeToggleProps {
 }
 
 const { class: className } = Astro.props;
-
-const key = 'stocktech_theme';
 ---
 
 <button
-  class={`rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${className ?? ""}`}
+  class={`theme-toggle rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 ${className ?? ""}`}
   aria-label="Cambiar tema"
-  onclick={() => {
-    const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem(key, isDark ? 'dark' : 'light');
-  }}
   title="Cambiar tema claro/oscuro"
+  type="button"
 >
   <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
     <path
@@ -26,3 +21,13 @@ const key = 'stocktech_theme';
     />
   </svg>
 </button>
+
+<script>
+  const key = 'stocktech_theme';
+  document.querySelectorAll('.theme-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(key, isDark ? 'dark' : 'light');
+    });
+  });
+</script>

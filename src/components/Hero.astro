@@ -1,12 +1,12 @@
 ---
+import Section from "./ui/Section.astro";
+import Button from "./ui/Button.astro";
+
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
-import { Section } from "@/components/ui/Section.astro";
-import Button from "@/components/ui/Button.astro";
-
 const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login";
 ---
 
