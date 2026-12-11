@@ -1,5 +1,12 @@
 # StockTech Web — Landing Pública
 
+[![Astro](https://img.shields.io/badge/Astro-5-BC52EE?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Yes-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node-%3E=22-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
+[![Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
+[![License](https://img.shields.io/badge/License-Private-ff0000?style=for-the-badge)](LICENSE)
+
 Landing pública del sistema **StockTech**, presentado y enlazado a la aplicación autenticada en Angular (`stocktech-frontend`).
 
 > Sistema de inventario y ventas para **Ferretería La Bendición de Dios** · ADSO · Ficha 3230489 · Equipo: Sebastián Morales, Luis Cely.
