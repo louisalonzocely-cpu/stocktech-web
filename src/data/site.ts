@@ -10,9 +10,7 @@ export const site = {
 export const nav = [
   { href: "#", label: "Inicio" },
   { href: "#funcionalidades", label: "Funcionalidades" },
-  { href: "#como-funciona", label: "Cómo funciona" },
-  { href: "#capturas", label: "Capturas" },
-  { href: "#roles", label: "Roles" },
+  { href: "#tecnologia", label: "Tecnología" },
   { href: "#equipo", label: "Equipo" },
   { href: "#contacto", label: "Contacto" },
 ];
@@ -21,7 +19,7 @@ export const stats = [
   { label: "Inventario en tiempo real", text: "Stock actualizado con cada entrada, salida o ajuste." },
   { label: "Alertas de stock bajo", text: "Avisos cuando un producto baja del mínimo." },
   { label: "Facturación en segundos", text: "Facturas con numeración consecutiva e impuestos." },
-  { label: "Acceso por roles", text: "Admin, Vendedor y Gerente, cada uno con su alcance." },
+  { label: "Acceso seguro", text: "Ingreso protegido para mantener tu información a salvo." },
 ];
 
 export const features = [
@@ -42,8 +40,8 @@ export const features = [
     text: "Administra clientes con tipo y número de documento, contacto y dirección.",
   },
   {
-    title: "Usuarios y roles",
-    text: "Crea usuarios con roles Admin, Vendedor y Gerente. Cada uno ve solo lo que necesita.",
+    title: "Usuarios y acceso",
+    text: "Crea usuarios y gestiona el acceso al sistema de forma segura.",
   },
   {
     title: "Reportes",
@@ -56,21 +54,6 @@ export const howItWorks = [
   { step: 2, title: "Controla el inventario", text: "Registra entradas, salidas y ajustes; recibe alertas de stock bajo." },
   { step: 3, title: "Vende y descuenta", text: "Cada venta reduce el stock automáticamente y queda registrada." },
   { step: 4, title: "Factura y cierra", text: "Genera la factura con impuestos y método de pago en un clic." },
-];
-
-export const roles = [
-  {
-    name: "Administrador (ADMIN)",
-    text: "Control total: usuarios, inventario, ventas, facturación y configuración.",
-  },
-  {
-    name: "Vendedor (VENDEDOR)",
-    text: "Registra ventas y consulta productos y clientes para atender el mostrador.",
-  },
-  {
-    name: "Gerente (GERENTE)",
-    text: "Supervisa el negocio: reportes, inventario y desempeño de ventas.",
-  },
 ];
 
 export const techStack = [
@@ -87,8 +70,8 @@ export const team = [
 
 export const footer = {
   legal: "© 2026 StockTech. Todos los derechos reservados.",
-  product: ["Funcionalidades", "Cómo funciona", "Capturas", "Roles"],
-  project: ["Equipo", "Tecnología", "Contacto"],
+  product: ["Funcionalidades", "Tecnología", "Equipo"],
+  project: ["Proyecto", "Contacto"],
   contact: ["correo@stocktech.com", "Ferretería La Bendición de Dios"],
 };
 
