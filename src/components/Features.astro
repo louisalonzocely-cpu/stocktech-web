@@ -1,7 +1,7 @@
 ---
-import { features } from "@/data/site";
-import Card from "@/components/ui/Card.astro";
-import Badge from "@/components/ui/Badge.astro";
+import { features } from "../data/site";
+import Card from "./ui/Card.astro";
+---
 
 <section id="funcionalidades" class="py-20 lg:py-32">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,9 +16,7 @@ import Badge from "@/components/ui/Badge.astro";
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
       {features.map(({ title, text }) => (
-        <Card title={title} description={text}>
-          <Badge variant="brand" class="mt-4 inline-block" />
-        </Card>
+        <Card title={title} description={text} />
       ))}
     </div>
   </div>
