@@ -2,7 +2,7 @@ export const site = {
   name: "StockTech",
   title: "StockTech — Sistema de gestión de inventario y ventas",
   description:
-    "StockTech centraliza inventario, ventas, clientes y facturación para ferreterías. Controla el stock en tiempo real y factura en segundos.",
+    "StockTech centraliza inventario, ventas, clientes y facturación para negocios. Controla el stock en tiempo real y factura en segundos.",
   url: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
   appUrl: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
 };
