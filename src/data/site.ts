@@ -10,7 +10,6 @@ export const site = {
 export const nav = [
   { href: "#", label: "Inicio" },
   { href: "#funcionalidades", label: "Funcionalidades" },
-  { href: "#tecnologia", label: "Tecnología" },
   { href: "#equipo", label: "Equipo" },
   { href: "#contacto", label: "Contacto" },
 ];
