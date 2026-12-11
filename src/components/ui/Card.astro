@@ -6,3 +6,9 @@ interface Props {
 }
 
 const { title, description, children, class: className } = Astro.props;
+
+<div class={`rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-[#1e293b] p-6 shadow-sm ${className ?? ""}`}>
+  {title && <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">{title}</h3>}
+  {description && <p class="text-slate-600 dark:text-slate-400 mb-4">{description}</p>}
+  <div>{children}</div>
+</div>

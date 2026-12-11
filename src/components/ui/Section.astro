@@ -5,3 +5,14 @@ interface Props {
 }
 
 const { title, children, class: className } = Astro.props;
+
+<section class={`${className ?? ""}`}>
+  {title && (
+    <header class="mb-8 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-3">
+        {title}
+      </h2>
+    </header>
+  )}
+  <div class="container">{children}</div>
+</section>
