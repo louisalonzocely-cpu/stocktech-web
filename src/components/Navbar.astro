@@ -1,0 +1,8 @@
+---
+import Button from "@/components/ui/Button.astro";
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import { nav } from "@/data/site";
+
+const { class: className } = Astro.props;
+
+const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login";

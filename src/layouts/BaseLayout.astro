@@ -1,0 +1,48 @@
+---
+const { children } = Astro.props;
+
+export interface BaseLayoutProps {
+  title?: string;
+  description?: string;
+}
+
+const title = Astro.props.title ?? "StockTech — Sistema de gestión de inventario y ventas";
+const description =
+  Astro.props.description ??
+  "StockTech centraliza inventario, ventas, clientes y facturación para ferreterías. Controla el stock en tiempo real y factura en segundos.";
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="/styles/global.css" />
+
+    <!-- Script anti-flash de dark mode (clave stocktech_theme, misma que Angular) -->
+    <script is:inline>
+      (() => {
+        const key = 'stocktech_theme';
+        const stored = localStorage.getItem(key);
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = stored === 'dark' || (stored === null && systemDark);
+        if (isDark) document.documentElement.classList.add('dark');
+      })();
+    </script>
+
+    <slot name="head" />
+  </head>
+  <body class="bg-white dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    {children}
+  </body>
+</html>

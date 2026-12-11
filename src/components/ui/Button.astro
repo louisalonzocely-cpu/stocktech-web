@@ -1,0 +1,38 @@
+---
+interface Props {
+  label?: string;
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "secondary" | "ghost";
+  href?: string;
+  class?: string;
+}
+
+const {
+  label = "Botón",
+  type = "button",
+  variant = "primary",
+  href,
+  class: className,
+} = Astro.props;
+
+const base =
+  "inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-medium transition-colors duration-200 disabled:opacity-50 disabled:pointer-events-none focus:outline-none focus:ring-2 focus:ring-offset-2";
+
+const variants: Record<string, string> = {
+  primary:
+    "bg-brand-500 text-white hover:bg-brand-600 focus:ring-brand-500 dark:bg-brand-600 dark:hover:bg-brand-700",
+  secondary:
+    "bg-slate-200 text-slate-900 hover:bg-slate-300 focus:ring-slate-400 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700",
+  ghost:
+    "bg-transparent text-slate-600 hover:bg-slate-100 focus:ring-slate-300 dark:text-slate-400 dark:hover:bg-slate-800",
+};
+
+const variantClass = variants[variant] ?? variants.primary;
+---
+
+<button
+  type={type}
+  class={`${base} ${variantClass} ${className ?? ""}`}
+>
+  {label}
+</button>

@@ -1,0 +1,8 @@
+---
+interface Props {
+  label: string;
+  variant?: "default" | "outline" | "brand";
+  class?: string;
+}
+
+const { label, variant = "default", class: className } = Astro.props;
