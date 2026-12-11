@@ -1,43 +1,127 @@
-# Astro Starter Kit: Minimal
+# StockTech Web — Landing Pública
 
-```sh
-npm create astro@latest -- --template minimal
+Landing pública del sistema **StockTech**, presentado y enlazado a la aplicación autenticada en Angular (`stocktech-frontend`).
+
+> Sistema de inventario y ventas para **Ferretería La Bendición de Dios** · ADSO · Ficha 3230489 · Equipo: Sebastián Morales, Luis Cely.
+
+## Stack
+
+| Tecnología | Versión |
+|------------|---------|
+| Astro | 5 (output estático) |
+| Tailwind CSS | 4 (`@tailwindcss/vite`) |
+| TypeScript | Sí (`@astrojs/check`) |
+| Sitemap | `@astrojs/sitemap` |
+| Optimización de imágenes | `astro:assets` (Sharp) |
+| Deploy | Netlify (`dist`) |
+
+## Estructura
+
+```
+stocktech-web/
+├─ astro.config.mjs
+├─ netlify.toml
+├─ package.json
+├─ tsconfig.json
+├─ .env.example
+├─ README.md
+├─ public/
+│  ├─ favicon.svg
+│  ├─ robots.txt
+│  └─ images/
+└─ src/
+   ├─ layouts/
+   │  └─ BaseLayout.astro
+   ├─ components/
+   │  ├─ Navbar.astro
+   │  ├─ Hero.astro
+   │  ├─ Stats.astro
+   │  ├─ Features.astro
+   │  ├─ HowItWorks.astro
+   │  ├─ Showcase.astro
+   │  ├─ Roles.astro
+   │  ├─ TechStack.astro
+   │  ├─ Team.astro
+   │  ├─ CTA.astro
+   │  ├─ Footer.astro
+   │  ├─ ThemeToggle.astro
+   │  └─ ui/
+   │     ├─ Button.astro
+   │     ├─ Section.astro
+   │     ├─ Card.astro
+   │     └─ Badge.astro
+   ├─ data/
+   │  └─ site.ts        # copy centralizado
+   ├─ styles/
+   │  └─ global.css     # Tailwind + tokens + fuentes
+   └─ pages/
+      ├─ index.astro
+      └─ 404.astro
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Variables de entorno
 
-## 🚀 Project Structure
+Crea un archivo `.env` a partir de `.env.example`:
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```bash
+cp .env.example .env
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Variable | Default | Descripción |
+|----------|---------|-------------|
+| `PUBLIC_APP_URL` | `http://localhost:4200/login` | URL del login de Angular (usada en todos los CTA) |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Comandos
 
-Any static assets, like images, can be placed in the `public/` directory.
+```bash
+# Instalar dependencias
+npm install
 
-## 🧞 Commands
+# Servidor de desarrollo (usa Node >= 22.23.4)
+npm run dev
 
-All commands are run from the root of the project, from a terminal:
+# Build de producción
+npm run build
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+# Verificar tipos
+npx astro check
 
-## 👀 Want to learn more?
+# Previsualizar build local
+npm run preview
+```
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+> **Nota:** Astro requiere Node.js v22 o superior. Si usas nvm: `nvm use 22`.
+
+## Dark mode
+
+El tema se persiste en `localStorage` con la clave `stocktech_theme` (misma que la aplicación Angular). El script anti-flash en `<head>` evita el parpadeo al cargar.
+
+## SEO
+
+- `<title>` y `<meta description>` por página.
+- Open Graph y Twitter Cards.
+- JSON-LD (`SoftwareApplication` / `Organization`).
+- Sitemap automático vía `@astrojs/sitemap`.
+- `robots.txt` en `public/`.
+
+## Despliegue (Netlify)
+
+Configurado en `netlify.toml`:
+
+- Build command: `npm run build`
+- Publish directory: `dist`
+- Redirect 404 → `/index.html`
+
+## Criterios de aceptación
+
+- [ ] `npm run dev` levanta la landing.
+- [ ] `npm run build` genera `dist/` sin errores.
+- [ ] `npx astro check` sin warnings de TypeScript.
+- [ ] Responsive de 360 a 1440px.
+- [ ] Dark mode persistente (clave `stocktech_theme`).
+- [ ] CTA "Iniciar sesión" apunta a `PUBLIC_APP_URL`.
+- [ ] Lighthouse Perf/SEO/A11y ≥ 95.
+
+## Licencia
+
+© 2026 StockTech. Todos los derechos reservados.
