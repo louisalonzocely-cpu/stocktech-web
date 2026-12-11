@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
+import path from 'node:path';
 
 // https://astro.build/config
 export default defineConfig({
@@ -9,5 +10,10 @@ export default defineConfig({
   integrations: [sitemap()],
   vite: {
     plugins: [tailwind()],
+    resolve: {
+      alias: {
+        '@': path.resolve('./src'),
+      },
+    },
   },
 });

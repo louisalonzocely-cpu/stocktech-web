@@ -4,7 +4,8 @@ interface Props {
   class?: string;
 }
 
-const { title, children, class: className } = Astro.props;
+const { title, class: className } = Astro.props;
+---
 
 <section class={`${className ?? ""}`}>
   {title && (
@@ -14,5 +15,7 @@ const { title, children, class: className } = Astro.props;
       </h2>
     </header>
   )}
-  <div class="container">{children}</div>
+  <div class="container">
+    <slot />
+  </div>
 </section>

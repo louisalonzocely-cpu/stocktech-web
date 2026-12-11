@@ -4,14 +4,16 @@ interface Props {
   type?: "button" | "submit" | "reset";
   variant?: "primary" | "secondary" | "ghost";
   href?: string;
+  as?: "button" | "a";
   class?: string;
 }
 
 const {
-  label = "Botón",
+  label,
   type = "button",
   variant = "primary",
   href,
+  as = href ? "a" : "button",
   class: className,
 } = Astro.props;
 
@@ -28,11 +30,15 @@ const variants: Record<string, string> = {
 };
 
 const variantClass = variants[variant] ?? variants.primary;
+const cls = `${base} ${variantClass} ${className ?? ""}`;
 ---
 
-<button
-  type={type}
-  class={`${base} ${variantClass} ${className ?? ""}`}
->
-  {label}
-</button>
+{as === "a" ? (
+  <a href={href} class={cls}>
+    {label ? label : <slot />}
+  </a>
+) : (
+  <button type={type} class={cls}>
+    {label ? label : <slot />}
+  </button>
+)}
