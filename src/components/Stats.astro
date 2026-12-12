@@ -22,7 +22,7 @@ const tones = [
   <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
     <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
       {stats.map(({ label, text }, index) => (
-        <div class="flex items-start gap-3">
+        <div class="flex items-start gap-3 rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow">
           <span class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tones[index % tones.length]}`}>
             <Icon icon={icons[index % icons.length]} class="h-5 w-5" />
           </span>
