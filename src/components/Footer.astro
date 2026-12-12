@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import logoSt from "../assets/images/logo-st.png";
 import { footer } from "../data/site";
 
 export interface FooterProps {
@@ -6,37 +8,65 @@ export interface FooterProps {
 }
 
 const { class: className } = Astro.props;
-const appUrl = import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login";
+
+const slug = (value: string) =>
+  value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, "-");
 ---
 
-<footer class={`border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#0f172a] ${className ?? ""}`}>
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+<footer id="contacto" class={`border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a] ${className ?? ""}`}>
+  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
       <div>
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Producto</h3>
-        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <a href="#" class="flex items-center gap-2.5">
+          <Image
+            src={logoSt}
+            alt=""
+            width={72}
+            height={72}
+            class="h-9 w-9 rounded-lg object-cover ring-1 ring-black/5 dark:ring-white/10"
+          />
+          <span class="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">StockTech</span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Inventario, ventas y facturación en un solo sistema para tu negocio.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Producto</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
           {footer.product.map((item) => (
-            <li><a href={`#${item.toLowerCase()}`} class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">{item}</a></li>
+            <li><a href={`#${slug(item)}`} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item}</a></li>
           ))}
         </ul>
       </div>
+
       <div>
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Proyecto</h3>
-        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Proyecto</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
           {footer.project.map((item) => (
-            <li><a href={`#${item.toLowerCase()}`} class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">{item}</a></li>
+            <li><a href={`#${slug(item)}`} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item}</a></li>
           ))}
         </ul>
       </div>
+
       <div>
-        <h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-4">Contacto</h3>
-        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Contacto</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
           {footer.contact.map((item) => (
             <li>{item}</li>
           ))}
         </ul>
       </div>
     </div>
-    <p class="text-center text-sm text-slate-500 dark:text-slate-500">{footer.legal}</p>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 dark:border-slate-800 sm:flex-row">
+      <p class="text-sm text-slate-500 dark:text-slate-500">{footer.legal}</p>
+      <p class="text-sm text-slate-500 dark:text-slate-500">Hecho con Astro · ADSO</p>
+    </div>
   </div>
 </footer>

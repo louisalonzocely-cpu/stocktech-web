@@ -10,6 +10,7 @@ export const site = {
 export const nav = [
   { href: "#", label: "Inicio" },
   { href: "#funcionalidades", label: "Funcionalidades" },
+  { href: "#planes", label: "Planes" },
   { href: "#equipo", label: "Equipo" },
   { href: "#contacto", label: "Contacto" },
 ];
@@ -55,6 +56,33 @@ export const howItWorks = [
   { step: 4, title: "Factura y cierra", text: "Genera la factura con impuestos y método de pago en un clic." },
 ];
 
+export const plans = [
+  {
+    title: "Basic",
+    price: "GRATIS",
+    badge: "Ideal para",
+    description: "Para empezar a ordenar el inventario.",
+    features: ["Hasta 100 productos", "Stock básico", "Alertas de bajo stock"],
+    cta: "Comenzar gratis",
+  },
+  {
+    title: "Pro",
+    price: "$29",
+    badge: "Mensual",
+    description: "Para negocios que venden todos los días.",
+    features: ["Productos ilimitados", "Ventas ilimitadas", "Facturación completa", "Reportes básicos"],
+    cta: "Suscribirse",
+  },
+  {
+    title: "Enterprise",
+    price: "$99",
+    badge: "Mensual",
+    description: "Para operaciones con varias sucursales.",
+    features: ["Todo en Pro", "Múltiples sucursales", "API acceso", "Soporte prioritario", "Capacitación"],
+    cta: "Contactar ventas",
+  },
+];
+
 export const techStack = [
   { name: "Spring Boot", text: "API REST y lógica de negocio." },
   { name: "PostgreSQL", text: "Datos de productos, clientes, ventas y facturas." },
@@ -69,13 +97,13 @@ export const team = [
 
 export const footer = {
   legal: "© 2026 StockTech. Todos los derechos reservados.",
-  product: ["Funcionalidades", "Tecnología", "Equipo"],
-  project: ["Proyecto", "Contacto"],
-  contact: ["correo@stocktech.com", "Ferretería La Bendición de Dios"],
+  product: ["Funcionalidades", "Planes", "Equipo"],
+  project: ["Cómo funciona", "Contacto"],
+  contact: ["correo@stocktech.com", "StockTech"],
 };
 
 export const cta = {
-  title: "¿Listo para ordenar tu inventario?",
-  text: "Accede a StockTech y empieza a controlar tu negocio hoy mismo.",
+  title: "Empieza a usar StockTech",
+  text: "Accede con tu cuenta para registrar productos, controlar el stock y emitir facturas.",
   button: "Iniciar sesión",
 };

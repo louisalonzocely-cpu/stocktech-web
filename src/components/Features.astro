@@ -1,23 +1,76 @@
 ---
 import { features } from "../data/site";
-import Card from "./ui/Card.astro";
+
+const icons: string[][] = [
+  [
+    "M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z",
+    "m3.3 7 8.7 5 8.7-5",
+    "M12 22V12",
+  ],
+  [
+    "M8 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2",
+    "M19 21a1 1 0 1 0 0-2 1 1 0 0 0 0 2",
+    "M2 3h2l2.4 12.2a2 2 0 0 0 2 1.8h9.7a2 2 0 0 0 2-1.6L23 6H6",
+  ],
+  [
+    "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z",
+    "M14 2v6h6",
+    "M16 13H8",
+    "M16 17H8",
+  ],
+  [
+    "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2",
+    "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8",
+    "M23 21v-2a4 4 0 0 0-3-3.87",
+    "M16 3.13a4 4 0 0 1 0 7.75",
+  ],
+  [
+    "m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4",
+    "m21 2-9.6 9.6",
+    "M7.5 21a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11",
+  ],
+  [
+    "M3 3v18h18",
+    "M18 17V9",
+    "M13 17V5",
+    "M8 17v-3",
+  ],
+];
 ---
 
-<section id="funcionalidades" class="py-20 lg:py-32">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-16">
-      <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">
+<section id="funcionalidades" class="bg-white py-20 dark:bg-[#0f172a] lg:py-24">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl">
+      <h2 class="font-display text-2xl font-semibold tracking-tight text-slate-900 dark:text-white md:text-3xl">
         Funcionalidades
       </h2>
-      <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-        Todo lo que necesitas para llevar el control de tu ferretería en un solo lugar.
+      <p class="mt-3 text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+        Las herramientas que se usan todos los días para operar el negocio: inventario, ventas, facturación, clientes y reportes.
       </p>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {features.map(({ title, text }) => (
-        <Card title={title} description={text} />
+    <dl class="mt-10 grid grid-cols-1 gap-x-12 gap-y-8 border-t border-slate-200 pt-10 dark:border-slate-800 sm:grid-cols-2 lg:grid-cols-3">
+      {features.map(({ title, text }, index) => (
+        <div>
+          <dt class="flex items-center gap-2.5 text-base font-semibold text-slate-900 dark:text-white">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-4 w-4 shrink-0 text-brand-600 dark:text-brand-400"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              {icons[index % icons.length].map((d) => <path d={d} />)}
+            </svg>
+            {title}
+          </dt>
+          <dd class="mt-2 pl-7 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{text}</dd>
+        </div>
       ))}
-    </div>
+    </dl>
   </div>
 </section>
