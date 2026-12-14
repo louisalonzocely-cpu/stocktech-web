@@ -91,8 +91,8 @@ export const techStack = [
 ];
 
 export const team = [
-  { name: "Sebastián Morales Cardona", role: "Desarrollo" },
-  { name: "Luis Alonso Cely Arias", role: "Desarrollo" },
+  { name: "Juan Sebastián Cardona Morales", role: "Desarrollador Frontend" },
+  { name: "Luis Alonso Cely Arias", role: "Desarrollador Backend" },
 ];
 
 export const footer = {
