@@ -98,8 +98,14 @@ export const team = [
 export const footer = {
   legal: "© 2026 StockTech. Todos los derechos reservados.",
   product: ["Funcionalidades", "Planes", "Equipo"],
-  project: ["Cómo funciona", "Contacto"],
+  project: ["Contacto"],
   contact: ["correo@stocktech.com", "StockTech"],
+  legalPages: [
+    { label: "Política de Tratamiento de Datos", href: "/politica-tratamiento-datos" },
+    { label: "Política de Seguridad", href: "/politica-seguridad" },
+    { label: "Aviso Legal y Privacidad", href: "/legal" },
+    { label: "Política de Cookies", href: "/politica-cookies" },
+  ],
 };
 
 export const cta = {

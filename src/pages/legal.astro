@@ -1,0 +1,87 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { Image } from "astro:assets";
+import logoSt from "../assets/images/logo-st.png";
+---
+
+<BaseLayout
+  title="Aviso Legal y Privacidad — StockTech"
+  description="Aviso legal, términos y política de privacidad de StockTech."
+>
+  <section class="py-20 dark:bg-[#0f172a]">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <Image
+          src={logoSt}
+          alt="StockTech"
+          width={72}
+          height={72}
+          class="mx-auto mb-4 h-12 w-12 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-white/10"
+        />
+        <h1 class="font-script text-3xl font-semibold tracking-tight text-slate-900 dark:text-white mb-3 md:text-5xl">
+          Aviso Legal y Privacidad
+        </h1>
+        <p class="text-lg text-slate-600 dark:text-slate-400">
+          Términos, condiciones y política de privacidad de StockTech.
+        </p>
+        <a href="/" class="mt-6 inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a] px-6 py-3 text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-brand-50 dark:hover:bg-brand-900/20 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+          Volver al inicio
+        </a>
+      </div>
+
+      <div class="prose prose-slate dark:prose-invert max-w-none divide-y divide-slate-200 dark:divide-slate-700">
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">1. Aceptación de términos</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            Al acceder o usar StockTech, usted acepta cumplir con estas condiciones y con la política de tratamiento de
+            datos y la política de seguridad publicadas en este sitio.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">2. Propiedad intelectual</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            Todo el contenido, diseño, logo y nombre "StockTech" son de titularidad de sus creadores y no pueden ser
+            reproducidos sin autorización previa y por escrito.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">3. Limitación de responsabilidad</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            StockTech se proporciona "tal cual". No nos hacemos responsables por daños directos o indirectos derivados del
+            uso de la plataforma, incluyendo pérdidas de datos, interrupciones del servicio o errores en la información.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">4. Contacto legal</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            Para consultas legales, escriba a <strong>correo@stocktech.com</strong>.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">5. Proyecto formativo</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            StockTech es un proyecto formativo desarrollado en el marco del programa ADSO, Ficha 3230489, en alianza con
+            Ferretería La Bendición de Dios.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-semibold mb-3 text-slate-900 dark:text-white">6. Vigencia</h2>
+          <p class="mb-4 text-slate-700 dark:text-slate-300">
+            Este aviso legal entra en vigencia a partir de su publicación y permanece vigente hasta que sea modificado.
+          </p>
+        </section>
+      </div>
+
+      <div class="mt-12 text-center">
+        <p class="text-sm text-slate-500 dark:text-slate-400">
+          © 2026 StockTech. Todos los derechos reservados. ADSO · Ficha 3230489.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
