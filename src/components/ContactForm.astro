@@ -1,0 +1,135 @@
+---
+export interface ContactFormProps {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<form
+  id="contact-form"
+  class={`space-y-4 ${className ?? ""}`}
+  action="#"
+  method="POST"
+>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <div>
+      <label
+        for="nombre"
+        class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+      >
+        Nombre completo
+      </label>
+      <input
+        id="nombre"
+        name="nombre"
+        type="text"
+        required
+        class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+        placeholder="Nombre"
+      />
+    </div>
+    <div>
+      <label
+        for="correo"
+        class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+      >
+        Correo electrónico
+      </label>
+      <input
+        id="correo"
+        name="correo"
+        type="email"
+        required
+        class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+        placeholder="juan@empresa.com"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label
+        for="empresa"
+      class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+    >
+      Empresa (opcional)
+    </label>
+    <input
+      id="empresa"
+      name="empresa"
+      type="text"
+      class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+      placeholder="Mi negocio S.A.S."
+    />
+  </div>
+
+  <div>
+    <label
+        for="plan_interes"
+      class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+    >
+      Plan de interés
+    </label>
+    <select
+      id="plan_interes"
+      name="plan_interes"
+      required
+      class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+    >
+      <option value="Gratis">Plan Gratis</option>
+      <option value="Pro">Plan Pro</option>
+      <option value="Enterprise">Plan Enterprise</option>
+    </select>
+  </div>
+
+  <div>
+    <label
+        for="mensaje"
+      class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1"
+    >
+      Mensaje
+    </label>
+    <textarea
+      id="mensaje"
+      name="mensaje"
+      rows="4"
+      required
+      class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-slate-900 dark:text-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none"
+      placeholder="Cuéntanos como podemos ayudarte..."
+    ></textarea>
+  </div>
+
+  <div class="flex items-start gap-2">
+    <input
+      id="terminos"
+      name="terminos"
+      type="checkbox"
+      required
+      class="mt-0.5 rounded border-slate-300 dark:border-slate-600 text-brand-600 focus:ring-brand-500"
+    />
+    <label
+      for="terminos"
+      class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed cursor-pointer"
+    >
+      Acepto la <a href="/politica-tratamiento-datos" class="text-brand-600 hover:underline dark:text-brand-400">Política de Tratamiento de Datos Personales</a>
+    </label>
+  </div>
+
+  <button
+    type="submit"
+    class="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-700 text-white rounded-lg font-medium transition-colors"
+  >
+    Enviar mensaje
+  </button>
+</form>
+
+<script>
+  const select = document.getElementById("plan_interes");
+  const params = new URLSearchParams(window.location.search);
+  const plan = params.get("plan");
+  if (plan && select) {
+    const map: Record<string, string> = { gratis: "Gratis", pro: "Pro", enterprise: "Enterprise" };
+    const value = map[plan];
+    if (value) (select as HTMLSelectElement).value = value;
+  }
+</script>

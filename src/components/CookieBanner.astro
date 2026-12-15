@@ -1,0 +1,101 @@
+---
+export interface CookieBannerProps {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+<div
+  id="cookie-banner"
+  class={`fixed bottom-0 left-0 right-0 z-[9999] bg-white dark:bg-[#0f172a] border-t border-slate-200 dark:border-slate-700 shadow-2xl p-6 md:flex md:items-center md:justify-between gap-4 ${className ?? ""}`}
+  style="display: none;"
+>
+  <div class="text-center md:text-left max-w-md mx-auto md:mx-0">
+    <p class="text-sm text-slate-700 dark:text-slate-300 mb-2">
+      Usamos cookies propias y de terceros para mejorar tu experiencia, analizar el tráfico y mostrarte contenido relevante.
+    </p>
+    <p class="text-xs text-slate-500 dark:text-slate-500">
+      <a href="/politica-cookies" class="text-brand-600 hover:underline dark:text-brand-400">Ver política de cookies</a>
+    </p>
+  </div>
+
+  <div class="flex flex-col sm:flex-row gap-3 justify-center sm:justify-end">
+    <button
+      id="cookie-settings"
+      class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+    >
+      Configurar
+    </button>
+    <button
+      id="cookie-accept-necessary"
+      class="px-4 py-2 rounded-md border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0f172a] text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+    >
+      Solo necesarias
+    </button>
+    <button
+      id="cookie-accept-all"
+      class="px-6 py-2.5 rounded-md bg-brand-600 text-white text-sm font-medium hover:bg-brand-700 transition-colors"
+    >
+      Aceptar todo
+    </button>
+  </div>
+</div>
+
+<button
+  id="cookie-manage"
+  class="fixed bottom-4 left-4 z-[9999] hidden rounded-full bg-white dark:bg-[#0f172a] border border-slate-200 dark:border-slate-700 px-3 py-2 text-xs text-slate-600 dark:text-slate-300 shadow-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
+  aria-label="Gestionar cookies"
+>
+  Cookies
+</button>
+
+<script>
+  (function () {
+    const KEY = "stocktech_cookie_consent";
+    const banner = document.getElementById("cookie-banner");
+    const manageBtn = document.getElementById("cookie-manage");
+
+    if (!banner) return;
+
+    function showBanner() {
+      banner.style.display = "block";
+      if (manageBtn) manageBtn.style.display = "none";
+    }
+
+    function hideBanner() {
+      banner.style.display = "none";
+      if (manageBtn) manageBtn.style.display = "inline-flex";
+    }
+
+    const saved = localStorage.getItem(KEY);
+    if (saved) {
+      hideBanner();
+    } else {
+      showBanner();
+    }
+
+    const cfg = {
+      "cookie-accept-all": { necessary: true, analytics: true, marketing: true },
+      "cookie-accept-necessary": { necessary: true, analytics: false, marketing: false },
+      "cookie-settings": { necessary: true, analytics: false, marketing: false, settings: true },
+    };
+
+    Object.entries(cfg).forEach(function ([id, conf]) {
+      const btn = document.getElementById(id);
+      if (!btn) return;
+      btn.addEventListener("click", function (e) {
+        e.preventDefault();
+        localStorage.setItem(KEY, JSON.stringify(Object.assign({}, conf, { date: new Date().toISOString() })));
+        hideBanner();
+        if (conf.settings) {
+          window.location.href = "/politica-cookies";
+        }
+      });
+    });
+
+    manageBtn?.addEventListener("click", function () {
+      localStorage.removeItem(KEY);
+      showBanner();
+    });
+  })();
+</script>

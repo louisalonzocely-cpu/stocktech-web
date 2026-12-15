@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import CookieBanner from "../components/CookieBanner.astro";
 
 export interface Props {
   title?: string;
@@ -50,5 +51,6 @@ const description =
   </head>
   <body class="bg-white dark:bg-[#0f172a] text-slate-900 dark:text-slate-100 transition-colors duration-300">
     <slot />
+    <CookieBanner />
   </body>
 </html>

@@ -62,6 +62,15 @@ const slug = (value: string) =>
           ))}
         </ul>
       </div>
+
+      <div>
+        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Legal</h3>
+        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+          {footer.legalPages.map((item) => (
+            <li><a href={item.href} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item.label}</a></li>
+          ))}
+        </ul>
+      </div>
     </div>
 
     <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 dark:border-slate-800 sm:flex-row">
