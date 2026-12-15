@@ -58,11 +58,11 @@ export const howItWorks = [
 
 export const plans = [
   {
-    title: "Basic",
+    title: "Gratis",
     price: "GRATIS",
-    badge: "Ideal para",
-    description: "Para empezar a ordenar el inventario.",
-    features: ["Hasta 100 productos", "Stock básico", "Alertas de bajo stock"],
+    badge: "Para empezar",
+    description: "Ideal para probar StockTech con límites muy bajos.",
+    features: ["Hasta 20 productos", "Hasta 5 facturas al mes", "Stock básico", "Alertas de bajo stock"],
     cta: "Comenzar gratis",
   },
   {
@@ -70,7 +70,7 @@ export const plans = [
     price: "$29",
     badge: "Mensual",
     description: "Para negocios que venden todos los días.",
-    features: ["Productos ilimitados", "Ventas ilimitadas", "Facturación completa", "Reportes básicos"],
+    features: ["Productos ilimitados", "Facturas ilimitadas", "Reportes básicos", "Exportar datos"],
     cta: "Suscribirse",
   },
   {
