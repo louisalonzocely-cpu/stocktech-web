@@ -8,15 +8,18 @@ const { class: className } = Astro.props;
 
 <form
   id="contact-form"
+  name="contact-form"
   class={`space-y-4 ${className ?? ""}`}
   action="/"
   method="POST"
   data-netlify="true"
+  netlify-honeypot="website"
 >
+  <input type="hidden" name="form-name" value="contact-form" />
   <input
     type="text"
     name="website"
-    id=" netlify-honeypot "
+    aria-hidden="true"
     tabindex="-1"
     autocomplete="off"
     style="display:none"
@@ -141,5 +144,46 @@ const { class: className } = Astro.props;
   >
     Enviar mensaje
   </button>
+
+  <p
+    id="contact-form-status"
+    role="status"
+    aria-live="polite"
+    class="hidden text-sm font-medium"
+  ></p>
 </form>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("contact-form-status");
+
+  const showStatus = (message: string, ok: boolean) => {
+    if (!status) return;
+    status.textContent = message;
+    status.classList.remove("hidden", "text-green-600", "dark:text-green-400", "text-red-600", "dark:text-red-400");
+    status.classList.add(...(ok ? ["text-green-600", "dark:text-green-400"] : ["text-red-600", "dark:text-red-400"]));
+  };
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+
+    try {
+      const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+      const res = await fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body,
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      showStatus("Mensaje enviado correctamente", true);
+    } catch {
+      showStatus("No se pudo enviar el mensaje. Intentá de nuevo en unos minutos.", false);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+</script>
 
