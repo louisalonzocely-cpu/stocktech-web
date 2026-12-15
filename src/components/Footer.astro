@@ -15,67 +15,121 @@ const slug = (value: string) =>
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/\s+/g, "-");
+
+const isEmail = (value: string) => value.includes("@");
 ---
 
-<footer id="contacto" class={`border-t border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-[#0f172a] ${className ?? ""}`}>
-  <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-      <div>
-        <a href="#" class="flex items-center gap-2.5">
-          <Image
-            src={logoSt}
-            alt=""
-            width={72}
-            height={72}
-            class="h-9 w-9 rounded-lg object-cover ring-1 ring-black/5 dark:ring-white/10"
-          />
-          <span class="font-display text-lg font-semibold tracking-tight text-slate-900 dark:text-white">StockTech</span>
+<footer
+  id="contacto"
+  class={`relative overflow-hidden border-t border-slate-800 bg-[#0b1220] text-slate-300 ${className ?? ""}`}
+>
+  <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(37,99,235,0.16),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(0,206,179,0.1),transparent_30%)]"></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-8">
+      <div class="lg:col-span-4">
+        <a href="#inicio" class="group inline-flex items-center gap-3">
+          <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 transition-colors group-hover:bg-white/15">
+            <Image
+              src={logoSt}
+              alt=""
+              width={72}
+              height={72}
+              class="h-8 w-8 rounded-lg object-cover"
+            />
+          </span>
+          <span class="font-display text-3xl font-semibold text-white">StockTech</span>
         </a>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+        <p class="mt-5 max-w-sm text-sm leading-relaxed text-slate-400">
           Inventario, ventas y facturación en un solo sistema para tu negocio.
         </p>
+        <div class="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-300">
+          <span class="h-2 w-2 rounded-full bg-accent-400"></span>
+          Proyecto formativo ADSO - Ficha 3230489
+        </div>
       </div>
 
-      <div>
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Producto</h3>
-        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-          {footer.product.map((item) => (
-            <li><a href={`#${slug(item)}`} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item}</a></li>
-          ))}
-        </ul>
-      </div>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:gap-6">
+        <div>
+          <h3 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Producto</h3>
+          <ul class="space-y-3 text-sm text-slate-400">
+            {footer.product.map((item) => (
+              <li>
+                <a
+                  href={`#${slug(item)}`}
+                  class="group inline-flex items-center gap-2 transition-colors hover:text-white focus:outline-none focus-visible:text-white"
+                >
+                  <span class="h-px w-3 bg-slate-600 transition-all group-hover:w-5 group-hover:bg-accent-400"></span>
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div>
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Proyecto</h3>
-        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-          {footer.project.map((item) => (
-            <li><a href={`#${slug(item)}`} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item}</a></li>
-          ))}
-        </ul>
-      </div>
+        <div>
+          <h3 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Proyecto</h3>
+          <ul class="space-y-3 text-sm text-slate-400">
+            {footer.project.map((item) => (
+              <li>
+                <a
+                  href={`#${slug(item)}`}
+                  class="group inline-flex items-center gap-2 transition-colors hover:text-white focus:outline-none focus-visible:text-white"
+                >
+                  <span class="h-px w-3 bg-slate-600 transition-all group-hover:w-5 group-hover:bg-accent-400"></span>
+                  {item}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div>
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Contacto</h3>
-        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-          {footer.contact.map((item) => (
-            <li>{item}</li>
-          ))}
-        </ul>
-      </div>
+        <div>
+          <h3 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Contacto</h3>
+          <ul class="space-y-3 text-sm text-slate-400">
+            {footer.contact.map((item) => (
+              <li>
+                {isEmail(item) ? (
+                  <a
+                    href={`mailto:${item}`}
+                    class="break-all transition-colors hover:text-white focus:outline-none focus-visible:text-white"
+                  >
+                    {item}
+                  </a>
+                ) : (
+                  item
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
 
-      <div>
-        <h3 class="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500 dark:text-slate-400">Legal</h3>
-        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
-          {footer.legalPages.map((item) => (
-            <li><a href={item.href} class="transition-colors hover:text-brand-600 dark:hover:text-brand-400">{item.label}</a></li>
-          ))}
-        </ul>
+        <div class="col-span-2 sm:col-span-3 lg:col-span-3">
+          <h3 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">Legal</h3>
+          <ul class="grid gap-3 text-sm text-slate-400 sm:grid-cols-2 lg:grid-cols-4">
+            {footer.legalPages.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  class="inline-flex items-start gap-2 transition-colors hover:text-white focus:outline-none focus-visible:text-white"
+                >
+                  <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-600 transition-colors group-hover:bg-accent-400"></span>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-6 dark:border-slate-800 sm:flex-row">
-      <p class="text-sm text-slate-500 dark:text-slate-500">{footer.legal}</p>
-      <p class="text-sm text-slate-500 dark:text-slate-500">Hecho con Astro · ADSO</p>
+    <div class="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+      <p>{footer.legal}</p>
+      <p class="flex items-center gap-2">
+        Hecho con <span class="font-semibold text-slate-300">Astro</span>
+        <span class="text-slate-700">-</span>
+        <span class="font-semibold text-slate-300">ADSO</span>
+      </p>
     </div>
   </div>
 </footer>
