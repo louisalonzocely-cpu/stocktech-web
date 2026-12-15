@@ -9,15 +9,18 @@ const { class: className } = Astro.props;
 <form
   id="contact-form"
   class={`space-y-4 ${className ?? ""}`}
-  action="/api/contact"
+  action="/"
   method="POST"
-  novalidate
+  data-netlify="true"
 >
-  <div class="hidden" aria-hidden="true">
-    <label for="website">Sitio web</label>
-    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
-  </div>
-
+  <input
+    type="text"
+    name="website"
+    id=" netlify-honeypot "
+    tabindex="-1"
+    autocomplete="off"
+    style="display:none"
+  />
   <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
     <div>
       <label
@@ -132,73 +135,10 @@ const { class: className } = Astro.props;
     </label>
   </div>
 
-  <p id="contact-form-feedback" class="hidden text-sm" role="status" aria-live="polite"></p>
-
   <button
-    id="contact-form-submit"
     type="submit"
     class="w-full sm:w-auto px-6 py-2.5 bg-brand-600 hover:bg-brand-700 dark:bg-brand-600 dark:hover:bg-brand-700 text-white rounded-lg font-medium transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
   >
     Enviar mensaje
   </button>
 </form>
-
-<script>
-  const select = document.getElementById("plan_interes");
-  const params = new URLSearchParams(window.location.search);
-  const plan = params.get("plan");
-  if (plan && select) {
-    const map: Record<string, string> = { gratis: "Gratis", pro: "Pro", enterprise: "Enterprise" };
-    const value = map[plan];
-    if (value) (select as HTMLSelectElement).value = value;
-  }
-</script>
-
-<script>
-  const form = document.getElementById("contact-form") as HTMLFormElement;
-  const submitBtn = document.getElementById("contact-form-submit") as HTMLButtonElement;
-  const feedback = document.getElementById("contact-form-feedback") as HTMLParagraphElement;
-
-  form.addEventListener("submit", async (e: Event) => {
-    e.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Enviando...";
-
-    const formData = new FormData(form);
-
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        body: formData,
-        headers: {
-          // Necesario para que Resend acepte el formato
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      });
-
-      const data = await res.json();
-
-      if (!res.ok || !data.ok) {
-        const msg = data.error ?? "Error desconocido";
-        feedback.textContent = msg;
-        feedback.className = "text-red-500 dark:text-red-400";
-        return;
-      }
-
-      // Éxito: resetear formulario y mostrar mensaje
-      form.reset();
-      submitBtn.textContent = "Enviado";
-      feedback.textContent = "Mensaje enviado correctamente";
-      feedback.className = "text-green-500 dark:text-green-400";
-      // Opcional: volver al texto original después de unos segundos
-      // setTimeout(() => { submitBtn.textContent = "Enviar mensaje"; }, 5000);
-    } catch (err) {
-      console.error(err);
-      feedback.textContent = "Error de conexión. Inténtalo de nuevo.";
-      feedback.className = "text-red-500 dark:text-red-400";
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.textContent = "Enviar mensaje";
-    }
-  });
-</script>
