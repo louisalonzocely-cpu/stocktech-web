@@ -3,8 +3,8 @@ export const site = {
   title: "StockTech — Sistema de gestión de inventario y ventas",
   description:
     "StockTech centraliza inventario, ventas, clientes y facturación para negocios. Controla el stock en tiempo real y factura en segundos.",
-  url: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
-  appUrl: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
+  //url: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
+  //appUrl: import.meta.env.PUBLIC_APP_URL ?? "http://localhost:4200/login",
 };
 
 export const nav = [
@@ -91,8 +91,8 @@ export const techStack = [
 ];
 
 export const team = [
-  { name: "Juan Sebastián Cardona Morales", role: "Desarrollador Frontend" },
-  { name: "Luis Alonso Cely Arias", role: "Desarrollador Backend" },
+  { name: "Juan Sebastián Cardona Morales", role: "Desarrollador Frontend", image: "/src/assets/images/logo-st.png"},
+  { name: "Luis Alonso Cely Arias", role: "Desarrollador Backend" , image: "/src/assets/images/logo-st.png" },
 ];
 
 export const footer = {
